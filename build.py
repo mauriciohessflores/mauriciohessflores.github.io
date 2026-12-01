@@ -23,6 +23,7 @@ PROFILES = {
     "ORCID": "https://orcid.org/0000-0003-0313-1009",
     "ResearchGate": "https://www.researchgate.net/profile/Mauricio-Hess-Flores",
     "Semantic Scholar": "https://www.semanticscholar.org/author/1398194823",
+    "DBLP": "https://dblp.org/pid/70/7590.html",
     "LinkedIn": "https://www.linkedin.com/in/mauriciohessflores/",
 }
 THEMES = {
@@ -178,8 +179,10 @@ def build():
               ("Dissertation", "thesis"), ("Conference presentations and abstracts", "abstract")]
     filt = "".join(f'<button data-f="{k}">{v}</button>' for k, v in THEMES.items() if k != "early")
     parts = [f"""<h1>Publications</h1>
-<p class="lead">Also on <a href="{PROFILES['Google Scholar']}">Google Scholar</a> and
-<a href="{PROFILES['ORCID']}">ORCID</a>. PDFs are the authors' versions.</p>
+<p class="lead">Also on <a href="{PROFILES['Google Scholar']}">Google Scholar</a>,
+<a href="{PROFILES['Semantic Scholar']}">Semantic Scholar</a>, <a href="{PROFILES['DBLP']}">DBLP</a> and
+<a href="{PROFILES['ORCID']}">ORCID</a>; many full texts are also on
+<a href="{PROFILES['ResearchGate']}">ResearchGate</a>. PDFs here are the authors' versions.</p>
 <div class="filters" role="group" aria-label="Filter by topic"><button data-f="all" class="on">All</button>{filt}</div>"""]
     for label, kind in groups:
         items = [p for p in pubs if p["type"] == kind]
