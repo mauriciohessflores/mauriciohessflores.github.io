@@ -88,6 +88,12 @@ def authors_html(authors):
     return ", ".join(f"<strong>{e(a)}</strong>" if "Hess" in a else e(a) for a in authors)
 
 
+def venue_year(p):
+    """Venue plus year, without repeating a year the venue already states."""
+    v = p["venue"]
+    return v if str(p["year"]) in v else f"{v}, {p['year']}"
+
+
 def links(p, up=""):
     out = []
     if p.get("pdf"):
@@ -109,7 +115,7 @@ def pub_item(p, up=""):
     lk = links(p, up)
     return (f'<li data-theme="{p["theme"]}"><span class="ptitle">{e(p["title"])}</span>{award}<br>'
             f'<span class="pauth">{authors_html(p["authors"])}</span><br>'
-            f'<span class="pvenue">{e(p["venue"])}, {p["year"]}.</span>{note}'
+            f'<span class="pvenue">{e(venue_year(p))}.</span>{note}'
             f'{f"<br><span class=plinks>{lk}</span>" if lk else ""}</li>')
 
 
@@ -212,13 +218,13 @@ document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
         body = f"""<p class="crumb"><a href="../publications.html">← Publications</a></p>
 <h1 class="paper">{e(p['title'])}</h1>
 <p class="pauth">{authors_html(p['authors'])}</p>
-<p class="pvenue">{e(p['venue'])}, {p['year']}.</p>{award}
+<p class="pvenue">{e(venue_year(p))}.</p>{award}
 <p class="plinks big">{links(p, '../')}</p>
 {f'<h2>Abstract</h2><p class="abstract">{e(abstracts[p["id"]])}</p>' if p["id"] in abstracts else ""}
 <p class="topic">Topic: {THEMES[p['theme']]}</p>"""
         p["abstract"] = abstracts.get(p["id"], "")
         (OUT / path).write_text(page(path, f"{p['title']} ({p['year']})",
-                                     f"{p['title']}. {', '.join(p['authors'])}. {p['venue']}, {p['year']}.",
+                                     f"{p['title']}. {', '.join(p['authors'])}. {venue_year(p)}.",
                                      body, scholar_meta(p)))
         urls.append(path)
 
